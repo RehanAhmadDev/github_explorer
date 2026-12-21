@@ -1,17 +1,36 @@
-# github_explorer
+# GitHub Explorer
 
-A new Flutter project.
+**Developer search** &nbsp; / &nbsp; Flutter · Provider · HTTP
 
-## Getting Started
+Search for a GitHub username, browse public repositories and open repository details.
 
-This project is a starting point for a Flutter application.
+## Code walkthrough
 
-A few resources to get you started if this is your first Flutter project:
+**How does the app handle repositories without a description or language?**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. [Request GitHub data](lib/services/api_service.dart)
+2. [Map nullable response fields](lib/models/repository.dart)
+3. [Inspect loading and error state](lib/viewmodels/github_provider.dart)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run locally
+
+Use a Flutter SDK with Dart 3.11 or a compatible later 3.x release. Connect an Android device or start an emulator. Live searches need internet access and are subject to GitHub API rate limits.
+
+```sh
+git clone https://github.com/RehanAhmadDev/github_explorer.git
+cd github_explorer
+flutter pub get
+flutter run
+```
+
+## Verification
+
+The parsing tests cover missing metadata, repository links and star counts. In the app, search for `RehanAhmadDev`, open a repository and compare its destination with the original GitHub URL.
+
+[Read the test cases](test/widget_test.dart)
+
+```sh
+flutter test test/widget_test.dart
+```
+
+[More projects by Rehan Ahmad](https://github.com/RehanAhmadDev)
