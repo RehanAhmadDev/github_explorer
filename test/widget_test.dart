@@ -1,30 +1,18 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:github_explorer/main.dart';
+import 'package:github_explorer/models/repository.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('missing metadata has readable defaults', () {
+    final repo = Repository.fromJson({'language': null, 'description': null});
+    expect(repo.language, 'Unknown');
+    expect(repo.description, 'No description provided');
+    expect(repo.stargazersCount, 0);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('the repository link and star count survive parsing', () {
+    const url = 'https://github.com/RehanAhmadDev/github_explorer';
+    final repo = Repository.fromJson({'html_url': url, 'stargazers_count': 7});
+    expect(repo.htmlUrl, url);
+    expect(repo.stargazersCount, 7);
   });
 }
