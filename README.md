@@ -4,6 +4,10 @@
 
 Search for a GitHub username, browse public repositories and open repository details.
 
+<img src="./docs/workflow.svg" width="640" alt="Searching a GitHub username to find repositories">
+
+*Illustrated workflow with sample data.*
+
 ## Code walkthrough
 
 **How does the app handle repositories without a description or language?**
