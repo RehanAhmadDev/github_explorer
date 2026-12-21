@@ -1,5 +1,7 @@
 # GitHub Explorer
 
+[![Flutter tests](https://github.com/RehanAhmadDev/github_explorer/actions/workflows/flutter-tests.yml/badge.svg)](https://github.com/RehanAhmadDev/github_explorer/actions/workflows/flutter-tests.yml)
+
 **Developer search** &nbsp; / &nbsp; Flutter · Provider · HTTP
 
 Search for a GitHub username, browse public repositories and open repository details.
